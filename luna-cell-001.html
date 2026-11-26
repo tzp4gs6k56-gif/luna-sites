@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNA WORLD — Cell 001</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0E1A;--panel:#141A30;--panel2:#1B2340;--line:#2A3560;--txt:#EDEFFF;--mut:#9AA3C7;--acc:#7C8CFF;--grn:#3DDC84;--red:#FF6B6B;--yel:#FFC94D}
+body{background:radial-gradient(1200px 600px at 20% -10%,#232c5e 0%,var(--bg) 55%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7C8CFF,#B47CFF);display:flex;align-items:center;justify-content:center;font-size:24px}
+h1{font-size:22px}h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.loop{font-size:12px;color:var(--mut);margin:4px 0 14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:220px 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.nav{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.nav button{background:none;border:none;color:var(--mut);text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.nav button.on{background:var(--panel2);color:var(--txt);outline:1px solid var(--line)}
+.nav button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3a4670;margin-right:8px}
+.nav button.done .dot{background:var(--grn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:420px}
+.panel h2{font-size:18px;margin-bottom:4px}.panel p.d{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.5}
+label{font-size:12px;color:var(--mut);display:block;margin:12px 0 6px;font-weight:700;letter-spacing:.04em}
+input,textarea,select{width:100%;background:#0E1330;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:none;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14px;cursor:pointer}
+.pri{background:linear-gradient(135deg,#7C8CFF,#B47CFF);color:#fff}
+.gho{background:#0E1330;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ev{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;background:#0E1330}
+.ev b{font-size:14px}.ev span.st{float:right;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px}
+.SUPPORTED{background:#123f2c;color:var(--grn)}.NOT_SUPPORTED{background:#4a1c1c;color:var(--red)}
+.UNCERTAIN{background:#4a3a10;color:var(--yel)}.UNTESTABLE{background:#2a2f45;color:var(--mut)}
+.ev small{color:var(--mut);display:block;margin-top:6px;line-height:1.5}
+.audit{font-size:12px;color:var(--mut);line-height:1.9;max-height:300px;overflow:auto}
+.audit b{color:var(--txt)}
+.metric{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.metric div{background:#0E1330;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.metric div b{font-size:20px;display:block}.metric div span{font-size:11px;color:var(--mut)}
+.role{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#0E1330;font-size:13px;line-height:1.6}
+.role b{color:var(--acc)}
+.art{background:#0E1330;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;margin-top:10px}
+.login{max-width:420px;margin:8vh auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center}
+.login .logo{margin:0 auto 10px}
+.hint{font-size:12px;color:var(--yel);margin-top:10px}
+.ok{font-size:13px;color:var(--grn);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" style="display:none">
+  <div class="top"><div class="logo">🌙</div><h1>LUNA WORLD — Cell 001<small>REAL WORLD → LUNA → KNOWLEDGE → TEAM → EXPERIMENT → CREATION → REAL WORLD → DATA → MEMORY</small></h1></div>
+  <div class="loop" id="whoLine"></div>
+  <div class="grid">
+    <div class="nav" id="nav"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+<div class="login" id="login">
+  <div class="logo">🌙</div>
+  <h1>LUNA WORLD</h1>
+  <p class="loop">Cell 001 — 1 людина + 3–5 AI-ролей + 1 реальна проблема.<br>LOGIN → WORKPLACE → PROBLEM → PROJECT → RESEARCH → EVIDENCE → CRITIC → APPROVAL → ARTIFACT → MEMORY</p>
+  <label style="text-align:left">Твоє імʼя (Влад?)</label>
+  <input id="loginName" placeholder="напр. Влад">
+  <div class="row"><button class="btn pri" style="flex:1" onclick="doLogin()">Увійти в LUNA →</button></div>
+  <div class="hint">Прототип працює прямо тут — дані лише у твоєму браузері.</div>
+</div>
+<script>
+var S={user:'',step:'problem',project:{title:'',problem:'',goal:''},research:{q:'',hyp:'',sources:''},evidence:[],critic:{weak:'',alt:'',risk:false},approved:false,artifact:'',memory:[],audit:[]};
+var STEPS=[['problem','① Problem'],['project','② Project'],['research','③ Research'],['evidence','④ Evidence'],['critic','⑤ Critic'],['approval','⑥ Approval'],['artifact','⑦ Artifact'],['memory','⑧ Memory'],['audit','⑨ Audit']];
+function $(id){return document.getElementById(id)}
+function log(a){var t=new Date().toLocaleString('uk-UA');S.audit.push(t+' — <b>'+a+'</b>');save()}
+function save(){try{localStorage.setItem('@luna/cell001',JSON.stringify(S))}catch(e){}}
+function load(){try{var r=localStorage.getItem('@luna/cell001');if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];return true}}catch(e){}return false}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function doLogin(){var n=$('loginName').value.trim()||'Дослідник';S.user=n;log('LOGIN: '+esc(n));$('login').style.display='none';$('app').style.display='block';$('whoLine').textContent='👤 '+n+' • Cell 001 активна • дані локально';save();render()}
+function nav(){var h='';STEPS.forEach(function(s){var done=isDone(s[0]);h+='<button class="'+(S.step===s[0]?'on':'')+(done?' done':'')+'" onclick="go(\''+s[0]+'\')"><span class="dot"></span>'+s[1]+'</button>'});$('nav').innerHTML=h}
+function isDone(k){
+ if(k==='problem')return !!(S.project.problem);
+ if(k==='project')return !!(S.project.title&&S.project.goal);
+ if(k==='research')return !!(S.research.q&&S.research.hyp);
+ if(k==='evidence')return S.evidence.length>0;
+ if(k==='critic')return !!(S.critic.weak&&S.critic.alt);
+ if(k==='approval')return S.approved;
+ if(k==='artifact')return !!S.artifact;
+ if(k==='memory')return S.memory.length>0;
+ return S.audit.length>0;
+}
+function go(k){S.step=k;save();render()}
+function render(){nav();var p=$('panel');var h='';
+ if(S.step==='problem'){h='<h2>① Problem Engine</h2><p class="d">Перетвори реальну проблему на проєкт. Одна конкретна проблема — не «все одразу».</p><label>РЕАЛЬНА ПРОБЛЕМА</label><textarea id="f_prob" placeholder="напр. Втрачаю нотатки з експериментів, бо все в різних чатах…">'+esc(S.project.problem)+'</textarea><div class="row"><button class="btn pri" onclick="saveProblem()">Проблема → Проєкт →</button></div>'}
+ if(S.step==='project'){h='<h2>② Project</h2><p class="d">LUNA Cell 001: 1 людина + 3–5 AI-ролей + Knowledge Office + Evidence + Memory.</p><label>НАЗВА ПРОЄКТУ</label><input id="f_title" value="'+esc(S.project.title)+'" placeholder="напр. Порядок в знаннях"><label>ЦІЛЬ (що буде доказом успіху?)</label><textarea id="f_goal" placeholder="напр. Через 7 днів маю 1 артефакт і 3 докази">'+esc(S.project.goal)+'</textarea><div class="role"><b>Coordinator:</b> потік LOGIN → WORKPLACE → PROBLEM → PROJECT → RESEARCH → EVIDENCE → CRITIC → APPROVAL → ARTIFACT → MEMORY.</div><div class="row"><button class="btn gho" onclick="go(\'problem\')">← Назад</button><button class="btn pri" onclick="saveProject()">Далі →</button></div>'}
+ if(S.step==='research'){h='<h2>③ Research Plan</h2><p class="d">Протокол: QUESTION → HYPOTHESIS → SOURCES → EVIDENCE → ALTERNATIVES → ANALYSIS → EXPERIMENT → REPLICATION → REVIEW → STATUS.</p><label>ПИТАННЯ</label><input id="f_q" value="'+esc(S.research.q)+'" placeholder="Що саме перевіряємо?"><label>ГІПОТЕЗА</label><textarea id="f_h" placeholder="Я думаю, що… бо…">'+esc(S.research.hyp)+'</textarea><label>ДЖЕРЕЛА (посилання, книги, люди)</label><textarea id="f_s" placeholder="Одне джерело на рядок">'+esc(S.research.sources)+'</textarea><div class="row"><button class="btn gho" onclick="go(\'project\')">← Назад</button><button class="btn pri" onclick="saveResearch()">Далі →</button></div>'}
+ if(S.step==='evidence'){h='<h2>④ Evidence Lock</h2><p class="d">Популярність ≠ доказовість. Кожен claim має статус: SUPPORTED / NOT_SUPPORTED / UNCERTAIN / UNTESTABLE.</p><label>ТВЕРДЖЕННЯ (claim)</label><input id="e_c" placeholder="напр. Папір А підтверджує метод X"><label>ДЖЕРЕЛО</label><input id="e_s" placeholder="посилання або назва"><label>СТАТУС</label><select id="e_st"><option>SUPPORTED</option><option>NOT_SUPPORTED</option><option>UNCERTAIN</option><option>UNTESTABLE</option></select><div class="row"><button class="btn pri" onclick="addEv()">+ Додати доказ</button><button class="btn gho" onclick="go(\'critic\')">До критики →</button></div>'+S.evidence.map(function(e,i){return '<div class="ev"><span class="st '+e.st+'">'+e.st+'</span><b>'+esc(e.c)+'</b><small>📌 '+esc(e.s)+' <a href="#" style="color:#FF6B6B" onclick="delEv('+i+');return false">видалити</a></small></div>'}).join('')}
+ if(S.step==='critic'){h='<h2>⑤ Critic / Red Team</h2><p class="d">AI-ролі: Research — джерела, Evidence — claims, Critic — слабкі місця, Memory — історія. Мета — якість процесу, не кількість агентів.</p><div class="role"><b>Research 🔍:</b> '+(S.research.sources?esc(S.research.sources).replace(/\n/g,'<br>'):'— нема джерел, повернись і додай.')+'</div><div class="role"><b>Evidence 🧾:</b> '+S.evidence.length+' записів. Без доказів артефакт не створюється.</div><label>СЛАБКІ МІСЦЯ (що може зламати висновок?)</label><textarea id="c_w">'+esc(S.critic.weak)+'</textarea><label>АЛЬТЕРНАТИВА (яке інше пояснення?)</label><textarea id="c_a">'+esc(S.critic.alt)+'</textarea><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="c_r" style="width:auto" '+(S.critic.risk?'checked':'')+'> Safety review пройдено (без шкоди, без заборонених даних)</label><div class="row"><button class="btn gho" onclick="go(\'evidence\')">← Назад</button><button class="btn pri" onclick="saveCritic()">Далі →</button></div>'}
+ if(S.step==='approval'){var ok=S.evidence.length>0&&S.critic.weak&&S.critic.alt;h='<h2>⑥ Human Approval</h2><p class="d">Значущі рішення потребують людського перегляду. Ти — Влад: vision, пріоритети, ключові рішення.</p><div class="role"><b>Чекліст:</b><br>✅ Проблема: '+(S.project.problem?'так':'<span style="color:#FF6B6B">ні</span>')+'<br>✅ Докази: '+S.evidence.length+'<br>✅ Критика: '+((S.critic.weak&&S.critic.alt)?'так':'<span style="color:#FF6B6B">ні</span>')+'<br>✅ Safety: '+(S.critic.risk?'так':'<span style="color:#FF6B6B">ні</span>')+'</div>'+(S.approved?'<div class="ok">✔ Схвалено. Можна створювати артефакт.</div>':'')+'<div class="row">'+(ok?'<button class="btn pri" onclick="approve()">✔ Схвалити (Human Approval)</button>':'<button class="btn pri" disabled>Заповни Problem / Evidence / Critic</button>')+'<button class="btn gho" onclick="go(\'artifact\')">До артефакту →</button></div>'}
+ if(S.step==='artifact'){h='<h2>⑦ Creation Engine</h2><p class="d">RESEARCH → CONCEPT → REQUIREMENTS → DESIGN → ENGINEERING → SIMULATION → PROTOTYPE → TEST → VALIDATION → DEPLOYMENT.</p><div class="row"><button class="btn pri" onclick="makeArt()">⚙ Згенерувати артефакт</button>'+(S.artifact?'<button class="btn gho" onclick="dlArt()">⬇ Скачати .md</button>':'')+'</div>'+(S.artifact?'<div class="art">'+esc(S.artifact)+'</div><div class="row"><button class="btn pri" onclick="go(\'memory\')">Зберегти в Memory →</button></div>':'<div class="hint">Натисни «Згенерувати» — збереться звіт з твого проєкту, доказів і критики.</div>')}
+ if(S.step==='memory'){h='<h2>⑧ Memory</h2><p class="d">Невдача — це запис у памʼять, а не видалення. Кожне рішення трасоване.</p><div class="row"><button class="btn pri" onclick="toMem()">💾 Записати Cell 001 в памʼять</button></div>'+S.memory.map(function(m){return '<div class="ev"><b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small></div>'}).join('')}
+ if(S.step==='audit'){var tot=S.evidence.length,sup=S.evidence.filter(function(e){return e.st==='SUPPORTED'}).length;h='<h2>⑨ Audit + Metrics</h2><p class="d">Definition of Done: Login, Workplace, Project, Problem, Research Plan, Evidence, Critic, Human Approval, Artifact, Memory, Audit Log, Metrics.</p><div class="metric"><div><b>'+tot+'</b><span>доказів</span></div><div><b>'+sup+'</b><span>supported</span></div><div><b>'+(S.approved?'✔':'—')+'</b><span>approval</span></div></div><div class="audit" style="margin-top:12px">'+S.audit.join('<br>')+'</div><div class="row"><button class="btn gho" onclick="resetAll()">↺ Скинути Cell</button></div>'}
+ p.innerHTML=h;
+}
+function saveProblem(){var v=$('f_prob').value.trim();if(!v){alert('Опиши проблему');return}S.project.problem=v;log('PROBLEM: '+esc(v).slice(0,80));save();go('project')}
+function saveProject(){S.project.title=$('f_title').value.trim();S.project.goal=$('f_goal').value.trim();if(!S.project.title||!S.project.goal){alert('Заповни назву і ціль');return}log('PROJECT: '+esc(S.project.title));save();go('research')}
+function saveResearch(){S.research.q=$('f_q').value.trim();S.research.hyp=$('f_h').value.trim();S.research.sources=$('f_s').value.trim();if(!S.research.q||!S.research.hyp){alert('Потрібні питання і гіпотеза');return}log('RESEARCH PLAN створено');save();go('evidence')}
+function addEv(){var c=$('e_c').value.trim(),s=$('e_s').value.trim(),st=$('e_st').value;if(!c){alert('Введи твердження');return}S.evidence.push({c:c,s:s||'—',st:st});log('EVIDENCE + ['+st+'] '+esc(c).slice(0,60));save();render()}
+function delEv(i){S.evidence.splice(i,1);log('EVIDENCE видалено #'+i);save();render()}
+function saveCritic(){S.critic.weak=$('c_w').value.trim();S.critic.alt=$('c_a').value.trim();S.critic.risk=$('c_r').checked;if(!S.critic.weak||!S.critic.alt){alert('Заповни слабкі місця і альтернативу');return}if(!S.critic.risk){alert('Підтверди Safety review');return}log('CRITIC пройдено');save();go('approval')}
+function approve(){S.approved=true;log('HUMAN APPROVAL ✔ '+esc(S.user));save();render()}
+function makeArt(){if(!S.approved){alert('Спочатку Human Approval');go('approval');return}
+ var L=[];L.push('# '+ (S.project.title||'LUNA Cell 001'));L.push('');L.push('**Проблема:** '+S.project.problem);L.push('**Ціль:** '+S.project.goal);L.push('**Питання:** '+S.research.q);L.push('**Гіпотеза:** '+S.research.hyp);L.push('');L.push('## Джерела');L.push(S.research.sources||'—');L.push('');L.push('## Evidence ('+S.evidence.length+')');S.evidence.forEach(function(e){L.push('- ['+e.st+'] '+e.c+' — '+e.s)});L.push('');L.push('## Critic');L.push('Слабкі місця: '+S.critic.weak);L.push('Альтернатива: '+S.critic.alt);L.push('');L.push('## Approval');L.push('Схвалено: '+S.user+' • '+new Date().toLocaleString('uk-UA'));L.push('');L.push('REAL WORLD → LUNA WORLD → KNOWLEDGE → TEAM → EXPERIMENT → CREATION → REAL WORLD → DATA → MEMORY');
+ S.artifact=L.join('\n');log('ARTIFACT створено');save();render()}
+function dlArt(){var b=new Blob([S.artifact],{type:'text/markdown'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='luna-cell-001.md';a.click()}
+function toMem(){if(!S.artifact){alert('Спочатку створи артефакт');return}var t=new Date().toLocaleString('uk-UA');S.memory.push({t:(S.project.title||'Cell 001')+' — '+t,d:'Проблема→Проєкт→Дослідження→'+S.evidence.length+' доказів→Approval ✔'});log('MEMORY записано');save();render();go('memory')}
+function resetAll(){if(!confirm('Скинути все?'))return;var u=S.user;S={user:u,step:'problem',project:{title:'',problem:'',goal:''},research:{q:'',hyp:'',sources:''},evidence:[],critic:{weak:'',alt:'',risk:false},approved:false,artifact:'',memory:[],audit:[]};log('RESET');save();render()}
+if(load()&&S.user){$('login').style.display='none';$('app').style.display='block';$('whoLine').textContent='👤 '+S.user+' • Cell 001 активна • дані локально'}
+render();
+</script>
+</body>
+</html>
