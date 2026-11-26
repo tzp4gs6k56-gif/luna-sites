@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нотатки 📝</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F6F3EC;color:#1A1A1A;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:30px;font-weight:800}
+.sub{color:#6B6B6B;margin:6px 0 14px;font-size:14px}
+.search{width:100%;background:#fff;border:1px solid #E5E0D5;border-radius:12px;padding:12px 14px;font-size:16px;outline:none}
+.search:focus{border-color:#1A1A1A}
+.filters{display:flex;gap:8px;margin:12px 0}
+.chip{padding:8px 16px;border-radius:20px;background:#fff;border:1px solid #E5E0D5;cursor:pointer;font-weight:600;font-size:14px}
+.chip.active{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid #EDE8DB;border-radius:14px;padding:14px;cursor:pointer;transition:transform .1s}
+.card:hover{transform:translateY(-1px)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-title{font-size:17px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star{font-size:22px;color:#B9B2A3;background:none;border:none;cursor:pointer}
+.star.on{color:#E8A100}
+.card-body{margin-top:6px;color:#3D3D3D;line-height:1.5;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.date{font-size:12px;color:#8A8578}
+.del{font-size:13px;color:#D33;font-weight:600;background:none;border:none;cursor:pointer}
+.empty{text-align:center;margin-top:60px;color:#8A8578;font-size:16px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(608px,calc(100% - 32px));background:#1A1A1A;color:#fff;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:700;cursor:pointer}
+.fab:hover{opacity:.92}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:640px;padding:20px 18px 30px;animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.modal h2{font-size:20px;font-weight:800;margin-bottom:12px}
+.inp{width:100%;border:1px solid #E5E0D5;border-radius:12px;padding:11px 12px;font-size:16px;margin-bottom:10px;background:#FAF8F3;font-family:inherit;outline:none}
+.inp:focus{border-color:#1A1A1A}
+textarea.inp{min-height:140px;resize:vertical}
+.counter{text-align:right;color:#8A8578;font-size:12px;margin-bottom:12px}
+.btns{display:flex;gap:10px}
+.btn{flex:1;border-radius:12px;padding:13px;border:none;font-size:15px;font-weight:700;cursor:pointer}
+.ghost{background:#F0EDE4}
+.primary{background:#1A1A1A;color:#fff}
+footer{text-align:center;color:#B9B2A3;font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Нотатки 📝</h1>
+  <div class="sub" id="stats"></div>
+  <input class="search" id="q" placeholder="Пошук…" autocomplete="off">
+  <div class="filters">
+    <button class="chip active" id="fAll">Всі</button>
+    <button class="chip" id="fFav">★ Обрані</button>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" style="display:none"></div>
+  <footer>Нотатки • зберігаються у твоєму браузері 💾</footer>
+</div>
+<button class="fab" id="addBtn">+ Нова</button>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="mTitle">Нова нотатка</h2>
+    <input class="inp" id="mName" placeholder="Заголовок" maxlength="80">
+    <textarea class="inp" id="mBody" placeholder="Текст нотатки…"></textarea>
+    <div class="counter" id="mCount">0 символів</div>
+    <div class="btns">
+      <button class="btn ghost" id="mCancel">Скасувати</button>
+      <button class="btn primary" id="mSave">Зберегти</button>
+    </div>
+  </div>
+</div>
+<script>
+var KEY='@notatky/web/v1';
+var notes=[], onlyFav=false, editId=null;
+var $=function(id){return document.getElementById(id)};
+function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function fmt(ts){try{return new Date(ts).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){notes=JSON.parse(raw);return}}catch(e){}
+  var t=Date.now();
+  notes=[
+    {id:uid(),title:'Вітаю у Нотатках! 👋',body:'Це сайт-версія тієї ж програми:\n\n• Додавай, редагуй і видаляй нотатки\n• Шукай за текстом\n• Позначай важливе зірочкою\n• Все зберігається у браузері',favorite:true,updatedAt:t},
+    {id:uid(),title:'Список покупок',body:'Молоко\nХліб\nСир\nЯблука',favorite:false,updatedAt:t}
+  ];save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}}
+function render(){
+  var q=$('q').value.trim().toLowerCase();
+  var favN=notes.nilter(function(n){return n.favorite}).length;
+  $('stats').textContent=notes.length===0?'Поки порожньо — створи першу нотатку':'Всього: '+notes.length+' • Обраних: '+favN;
+  var f=notes.nilter(function(n){return onlyFav?n.favorite:true})
+    .filter(function(n){return q?(n.title+' '+n.body).toLowerCase().indexOf(q)>=0:true})
+    .sort(function(a,b){return b.updatedAt-a.updatedAt});
+  var list=$('list'),empty=$('empty');list.innerHTML='';
+  if(!f.length){empty.style.display='block';empty.textContent=(q||onlyFav)?'Нічого не знайдено 🔍':'Натисни «+ Нова» щоб додати нотатку ✨';return}
+  empty.style.display='none';
+  f.forEach(function(n){
+    var d=document.createElement('div');d.className='card';
+    d.innerHTML='<div class="card-head"><div class="card-title">'+esc(n.title)+'</div>'+
+      '<button class="star'+(n.favorite?' on':'')+'" data-s="'+n.id+'">'+(n.favorite?'★':'☆')+'</button></div>'+
+      (n.body?'<div class="card-body">'+esc(n.body)+'</div>':'')+
+      '<div class="card-foot"><div class="date">'+esc(fmt(n.updatedAt))+'</div>'+
+      '<button class="del" data-d="'+n.id+'">Видалити</button></div>';
+    d.onclick=function(e){
+      var s=e.target.getAttribute&&e.target.getAttribute('data-s');
+      var x=e.target.getAttribute&&e.target.getAttribute('data-d');
+      if(s){toggleFav(s);e.stopPropagation();return}
+      if(x){del(x);e.stopPropagation();return}
+      openEdit(n.id)};
+    list.appendChild(d)});
+}
+function toggleFav(id){notes=notes.map(function(n){return n.id===id?{id:n.id,title:n.title,body:n.body,favorite:!n.favorite,updatedAt:n.updatedAt}:n});save();render()}
+function del(id){if(!confirm('Видалити нотатку?'))return;notes=notes.filter(function(n){return n.id!==id});save();render()}
+function openAdd(){editId=null;$('mTitle').textContent='Нова нотатка';$('mName').value='';$('mBody').value='';upd();$('overlay').classList.add('show');$('mName').focus()}
+function openEdit(id){var n=null;for(var i=0;i<notes.length;i++)if(notes[i].id===id)n=notes[i];if(!n)return;
+  editId=id;$('mTitle').textContent='Редагувати';$('mName').value=n.title;$('mBody').value=n.body;upd();$('overlay').classList.add('show')}
+function close(){$('overlay').classList.remove('show')}
+function upd(){$('mCount').textContent=$('mBody').value.length+' символів'}
+function doSave(){var t=$('mName').value.trim(),b=$('mBody').value.trim();
+  if(!t&&!b){alert('Введи хоча б заголовок або текст.');return}
+  if(editId){notes=notes.map(function(n){return n.id===editId?{id:n.id,title:t||'Без назви',body:b,favorite:n.favorite,updatedAt:Date.now()}:n})}
+  else{notes.unshift({id:uid(),title:t||'Без назви',body:b,favorite:false,updatedAt:Date.now()})}
+  save();render();close()}
+$('q').oninput=render;
+$('fAll').onclick=function(){onlyFav=false;$('fAll').classList.add('active');$('fFav').classList.remove('active');render()};
+$('fFav').onclick=function(){onlyFav=true;$('fFav').classList.add('active');$('fAll').classList.remove('active');render()};
+$('addBtn').onclick=openAdd;$('mCancel').onclick=close;$('mSave').onclick=doSave;$('mBody').oninput=upd;
+$('overlay').onclick=function(e){if(e.target===$('overlay'))close()};
+document.onkeydown=function(e){if(e.key==='Escape')close()};
+load();render();
+</script>
+</body>
+</html>
