@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кайф-кімната 🌙</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070B1A;color:#F2F4FF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas#stars{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 18px 80px;text-align:center}
+h1{font-size:32px;margin-top:10px}h1 small{display:block;font-size:14px;color:#9AA3C7;font-weight:400;margin-top:6px}
+.moon{font-size:64px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.card{background:rgba(20,26,48,.85);border:1px solid #2A3560;border-radius:18px;padding:20px;margin-top:16px;backdrop-filter:blur(6px)}
+.breath{width:150px;height:150px;margin:14px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#B47CFF,#7C8CFF 60%,#3A4670);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;transition:transform 4s ease-in-out;box-shadow:0 0 60px #7C8CFF88}
+.breath.big{transform:scale(1.35)}
+.btn{border:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;margin:6px}
+.pri{background:linear-gradient(135deg,#7C8CFF,#B47CFF);color:#fff}
+.gho{background:#0E1330;color:#fff;border:1px solid #2A3560}
+.vibe{font-size:18px;min-height:56px;margin-top:12px;line-height:1.5;color:#DDE3FF}
+.count{font-size:13px;color:#9AA3C7;margin-top:8px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.kitty{font-size:40px;margin-top:6px}
+input{width:100%;background:#0E1330;border:1px solid #2A3560;color:#fff;border-radius:10px;padding:11px 12px;font-size:15px;margin-top:10px;outline:none}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <div class="moon">🌙</div>
+  <h1>Кайф-кімната<small>просто відкрий, дихай і кайфуй — нічого робити не треба</small></h1>
+
+  <div class="card">
+    <b>🌬 Дихалка 1 хвилина</b>
+    <div class="breath" id="ball">вдих…</div>
+    <div class="row">
+      <button class="btn pri" id="bStart">Старт ▶</button>
+      <button class="btn gho" id="bStop">Стоп</button>
+    </div>
+    <div class="count" id="bInfo">натисни «Старт» і дихай разом з кругом</div>
+  </div>
+
+  <div class="card">
+    <b>✨ Кнопка кайфу</b>
+    <div class="vibe" id="vibe">натисни — і стане тепліше</div>
+    <div class="row">
+      <button class="btn pri" id="bVibe">Дай кайфу 💜</button>
+      <button class="btn gho" id="bSound">🔈 Звук: вимк</button>
+    </div>
+    <div class="count" id="kaifCount">рівень кайфу: 0 💜</div>
+    <div class="kitty">🐈‍⬛</div>
+  </div>
+
+  <div class="card">
+    <b>💌 Записка собі</b>
+    <input id="wish" placeholder="напиши щось хороше собі…">
+    <div class="row"><button class="btn pri" id="bWish">Зберегти</button></div>
+    <div class="vibe" id="wishOut" style="font-size:15px"></div>
+  </div>
+</div>
+
+<script>
+var cv=document.getElementById('stars'),cx=cv.getContext('2d'),stars=[];
+function sky(){cv.width=innerWidth;cv.height=innerHeight;stars=[];for(var i=0;i<160;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.3,s:Math.random()*.6+.1})}
+sky();addEventListener('resize',sky);
+(function anim(){cx.clearRect(0,0,cv.width,cv.height);var t=Date.now()/900;stars.forEach(function(s,i){var a=.35+.65*Math.abs(Math.sin(t*s.s+i));cx.globalAlpha=a;cx.fillStyle='#C9D2FF';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});cx.globalAlpha=1;requestAnimationFrame(anim)})();
+
+// дихалка
+var bt=null,brIn=true,ball=document.getElementById('ball'),info=document.getElementById('bInfo');
+function tick(){brIn=!brIn;ball.classList.toggle('big',brIn);ball.textContent=brIn?'вдих…':'видих…'}
+document.getElementById('bStart').onclick=function(){if(bt)return;tick();bt=setInterval(tick,4000);info.textContent='дихай: вдих 4 сек → видих 4 сек 🌊'};
+document.getElementById('bStop').onclick=function(){clearInterval(bt);bt=null;ball.classList.remove('big');ball.textContent='пауза ☁️';info.textContent='відпочинь. ти молодець.'};
+
+// вайб
+var phrases=['Ти сьогодні — легенда 🐈‍⬛','Все встигнеться. Дихай 🌊','LUNA тобою пишаьться 🌙','Кайф — це теж пуодуктивність 💜','Ти гарно тримаєшся ✨','Зроби собі чай. Заслужив 🍵','Зірки на твоєму боці 🌟','Посміхнись. Стало тепліше? 😌','Твоя книга LUNA — вогонь 🔥','Відпочинок — частина шляху 🛋'];
+var kaif=0;
+try{kaif=parseInt(localStorage.getItem('@kaif/count')||'0')}catch(e){}
+function drawKaif(){document.getElementById('kaifCount').textContent='рівень кайфу: '+kaif+' 💜'}
+drawKaif();
+document.getElementById('bVibe').onclick=function(){kaif++;try{localStorage.setItem('@kaif/count',kaif)}catch(e){}drawKaif();document.getElementById('vibe').textContent=phrases[Math.floor(Math.random()*phrases.length)];ball.classList.toggle('big')};
+
+// звук-эмбиент (WebAudio, без файлів)
+var AC=null,oscOn=false;
+document.getElementById('bSound').onclick=function(){
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(!oscOn){AC.resume();window._o=[220,277.18,329.63].map(function(f){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.03;o.connect(g);g.connect(AC.destination);o.start();return o});oscOn=true;this.textContent='🔊 Звук: увімк';}
+    else{window._o.forEach(function(o){try{o.stop()}catch(e){}});oscOn=false;this.textContent='🔈 Звук: вимк';}
+  }catch(e){alert('Браузер не дав звук — але ти і так кайфуєш 😌')}
+};
+
+// записка
+try{document.getElementById('wishOut').textContent=localStorage.getItem('@kaif/wish')||''}catch(e){}
+document.getElementById('bWish').onclick=function(){var v=document.getElementById('wish').value.trim();if(!v)return;try{localStorage.setItem('@kaif/wish','💌 '+v)}catch(e){}document.getElementById('wishOut').textContent='💌 '+v;document.getElementById('wish').value=''};
+</script>
+</body>
+</html>
