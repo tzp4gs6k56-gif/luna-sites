@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIVATE — приватные вечеринки</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0A0612;--panel:#17102A;--line:#3A2A5E;--txt:#F6F0FF;--mut:#B9A8D8;--acc:#C86BFF;--acc2:#FF6BD6;--gold:#FFC94D}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.hero{background:radial-gradient(900px 420px at 50% -80px,#5B2A86 0%,transparent 60%),radial-gradient(700px 380px at 85% 10%,#8E2A5E55 0%,transparent 60%);padding:64px 20px 40px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:6px 16px;font-size:13px;color:var(--mut);margin-bottom:14px}
+h1{font-size:42px;line-height:1.1}h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:14px auto;max-width:480px;line-height:1.6}
+.btn{display:inline-block;border:none;border-radius:14px;padding:15px 30px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;margin:6px}
+.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.gho{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.wrap{max-width:640px;margin:0 auto;padding:10px 18px 70px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.card h2{font-size:20px;margin-bottom:6px}.card p.d{color:var(--mut);font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+.item{background:#100A22;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.item .e{font-size:34px}.item b{display:block;margin:8px 0 4px}.item small{color:var(--mut);line-height:1.5}
+label{font-size:12px;color:var(--mut);display:block;margin:12px 0 6px;font-weight:700;letter-spacing:.05em}
+input,select,textarea{width:100%;background:#0E0A1E;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:80px;resize:vertical}
+.ok{background:#123F2C;border:1px solid #1F7A4D;color:#7BF0B0;border-radius:12px;padding:14px;margin-top:12px;display:none;line-height:1.6}
+.row{display:flex;gap:10px;margin-top:14px}.row .btn{flex:1}
+.price{font-size:26px;font-weight:800;color:var(--gold)}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:24px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">🔒 только по приглашениям • 18+</div>
+  <h1>PRIVATE<br><span>твоя ночь. твои правила</span></h1>
+  <p>Закрытые вечеринки под ключ: локация, звук, свет, бар и шоу-программа. Ты приводишь гостей — остальное мы берём на себя.</p>
+  <a class="btn pri" href="#book">Забронировать дату</a>
+  <a class="btn gho" href="#formats">Форматы</a>
+</div>
+<div class="wrap">
+  <div class="card" id="formats">
+    <h2>🎉 Форматы</h2>
+    <p class="d">Каждый ивент — закрытый, со своим сценарием и охраной конфиденциальности.</p>
+    <div class="grid">
+      <div class="item"><div class="e">🥂</div><b>День рождения</b><small>до 50 гостей • диджей • торт-шоу</small></div>
+      <div class="item"><div class="e">💍</div><b>Мальчишник / девичник</b><small>сценарий-сюрприз • трансфер</small></div>
+      <div class="item"><div class="e">🏢</div><b>Корпоратив</b><small>до 200 гостей • ведущий • награды</small></div>
+      <div class="item"><div class="e">🌙</div><b>Afterparty</b><small>ночь • секретная локация • chill-зона</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>✨ Что включено</h2>
+    <p class="d">✔ Закрытая локация в центре<br>✔ Звук, свет и дым-машина<br>✔ Бармен и welcome-коктейль<br>✔ Диджей + ведущий<br>✔ Фото/видео (по желанию — без лиц в сети)<br>✔ Охрана и фейсконтроль</p>
+    <p style="margin-top:10px"><span class="price">от 490 €</span> <span class="d">/ вечер до 30 гостей</span></p>
+  </div>
+  <div class="card" id="book">
+    <h2>📅 Заявка на дату</h2>
+    <p class="d">Оставь заявку — перезвоним за 15 минут и подберём локацию. Никакого спама.</p>
+    <label>ИМЯ</label><input id="fName" placeholder="Как к тебе обращаться?">
+    <label>ТЕЛЕФОН</label><input id="fPhone" placeholder="+380 …" inputmode="tel">
+    <label>ФОРМАТ</label><select id="fType"><option>День рождения</option><option>Мальчишник / девичник</option><option>Корпоратив</option><option>Afterparty</option><option>Свой формат</option></select>
+    <label>ДАТА</label><input id="fDate" type="date">
+    <label>ГОСТЕЙ</label><select id="fGuests"><option>до 15</option><option>15–30</option><option>30–60</option><option>60+</option></select>
+    <label>ПОЖЕЛАНИЯ</label><textarea id="fNote" placeholder="Тема, музыка, сюрпризы…"></textarea>
+    <div class="row"><button class="btn pri" id="bSend">Отправить заявку 🔥</button></div>
+    <div class="ok" id="okBox"></div>
+  </div>
+  <div class="card">
+    <h2>📞 Контакты</h2>
+    <p class="d">Telegram: <b>@private_party</b><br>Телефон: <b>+380 00 000 00 00</b><br>Работаем: чт–вс, 18:00–06:00</p>
+  </div>
+  <footer>PRIVATE © 2026 • 18+ • конфиденциальность гарантируем 🤫</footer>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+try{var d=new Date();d.setDate(d.getDate()+7);$('fDate').value=d.toISOString().slice(0,10);$('fDate').min=new Date().toISOString().slice(0,10)}catch(e){}
+$('bSend').onclick=function(){
+  var n=$('fName').value.trim(),p=$('fPhone').value.trim();
+  if(n.length<2){alert('Подскажи, как тебя зовут 🙂');return}
+  if(p.replace(/\D/g,'').length<9){alert('Проверь телефон — нужно минимум 9 цифр 📱');return}
+  if(!$('fDate').value){alert('Выбери дату 📅');return}
+  var z={n:n,p:p,t:$('fType').value,d:$('fDate').value,g:$('fGuests').value,note:$('fNote').value.trim(),at:new Date().toLocaleString('ru-RU')};
+  try{var all=JSON.parse(localStorage.getItem('@private/leads')||'[]');all.push(z);localStorage.setItem('@private/leads',JSON.stringify(all))}catch(e){}
+  var b=$('okBox');b.style.display='block';
+  b.innerHTML='✅ <b>'+n+', заявка принята!</b><br>Формат: '+z.t+' • '+z.g+' гостей • '+z.d+'<br>Перезвоним на '+p+' за 15 минут 🔥';
+  b.scrollIntoView({behavior:'smooth',block:'center'});
+};
+</script>
+</body>
+</html>
